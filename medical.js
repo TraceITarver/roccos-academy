@@ -8,8 +8,9 @@ const DISC=`<p class="muted" style="font-size:13px">⚠️ For record-keeping on
 function condAdd(){const n=mv("mcn");if(!n)return toast("Add a condition name");MED().cond.push({id:"m"+Date.now(),name:n,date:mv("mcd"),status:$("#mcs").value,notes:mv("mco")});save();toast("Condition saved");render()}
 function condSt(id,v){const c=MED().cond.find(x=>x.id==id);if(c){c.status=v;save();render()}}
 function medAdd(){const n=mv("mmn");if(!n)return toast("Add a medication name");const m={id:"d"+Date.now(),name:n,dose:mv("mmd"),freq:mv("mmf"),start:mv("mms"),end:mv("mme"),reason:mv("mmr"),vet:mv("mmv"),notes:mv("mmo"),active:true,log:[]};MED().meds.push(m);
- if($("#mmrem")&&$("#mmrem").checked){const ev=Math.max(1,parseInt(mv("mmevery"))||30);(S.care=S.care||[]).push({id:"c"+Date.now(),type:"other",title:"💊 "+n+(m.dose?" ("+m.dose+")":""),due:mv("mmdue")||todayISO(),every:ev});careSchedule()}
- save();toast("Medication saved");render()}
+ let remindBlocked=false;
+ if($("#mmrem")&&$("#mmrem").checked){const c=S.care=S.care||[];if(!isPlus()&&c.length>=FREE_CARE){remindBlocked=true}else{const ev=Math.max(1,parseInt(mv("mmevery"))||30);c.push({id:"c"+Date.now(),type:"other",title:"💊 "+n+(m.dose?" ("+m.dose+")":""),due:mv("mmdue")||todayISO(),every:ev});careSchedule()}}
+ save();toast(remindBlocked?"Medication saved. Free includes 1 care reminder.":"Medication saved");if(remindBlocked){location.hash="paywall";return}render()}
 function medTog(id){const m=MED().meds.find(x=>x.id==id);if(m){m.active=!m.active;save();render()}}
 function medDose(id){if(!isPlus()){location.hash="paywall";return}const m=MED().meds.find(x=>x.id==id);if(!m)return;(m.log=m.log||[]).push(Date.now());m.log=m.log.slice(-60);save();toast("Dose logged ✅");render()}
 function allAdd(){const n=mv("man");if(!n)return;MED().allergy.push({id:"a"+Date.now(),name:n,reaction:mv("mar")});save();render()}

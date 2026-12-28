@@ -2,14 +2,15 @@
 // TODO(Trace): paste your RevenueCat *public iOS SDK key* (starts with "appl_") from
 // RevenueCat dashboard → Project → API keys. Leave as-is until you have one.
 const CONFIG={
- SUPPORT_EMAIL:"roccosacedemymysupport@gmail.com", // shown in the app for support, suggestions and privacy requests
+ SUPPORT_EMAIL:"roccosacedemeymysupport@gmail.com", // shown in the app for support, suggestions and privacy requests
  AI_ENDPOINT:"https://roccos-ask.roccosacademy.workers.dev", // optional: URL of your own server that calls an AI model. App POSTs {question, dogProfile} and expects {answer}. Empty = built-in Rocco answers.
  REVENUECAT_IOS_API_KEY:"appl_CMDLtguLoiYqKBDXsvjRskwZksI",
  ENTITLEMENT:"plus",
  PRODUCTS:{monthly:"roccos_plus_monthly",yearly:"roccos_plus_yearly"},
  PRICES:{monthly:"$6.99/month",yearly:"$39.99/year"}, // display fallback; App Store prices from RevenueCat override these
  // TODO(Trace): replace with your Amazon Associates tracking ID (e.g. "yourname-20")
- AFFILIATE_TAG:"AFFILIATE_TAG_HERE",
+ // Leave empty until a real tag exists. Placeholder values must not be sent to Amazon.
+ AFFILIATE_TAG:"",
  // TODO(Trace): paste your Firebase web app config (Firebase console → Project settings → Your apps → Web app).
  // While apiKey is "FIREBASE_API_KEY_HERE", accounts are off and the app stays fully local.
  FIREBASE_CONFIG:{apiKey:"FIREBASE_API_KEY_HERE",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""},
