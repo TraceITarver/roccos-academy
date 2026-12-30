@@ -144,7 +144,7 @@ function bindProfileFields(){["dn","da","db"].forEach(id=>{const el=$("#"+id);if
 function render(){const [v,a]=(location.hash.slice(1)||"home").split("/");app.innerHTML=(V[v]||V.home)(a);
 document.querySelectorAll("nav a").forEach(n=>n.classList.toggle("on",n.dataset.t==(v=="lesson"?"lessons":v)));
 $("#sub").textContent=S.dog.name?`Training with ${S.dog.name}`:"Positive training, guided by Rocco";
-const ph=$("#ph");ph&&ph.addEventListener("change",e=>e.target.files[0]&&onPhoto(e.target.files[0]));bindProfileFields();window.scrollTo(0,0)}
+const ph=$("#ph");ph&&ph.addEventListener("change",e=>e.target.files[0]&&onPhoto(e.target.files[0]));bindProfileFields();window.scrollTo(0,0);const sc=document.getElementById("app");if(sc)sc.scrollTop=0}
 window.addEventListener("hashchange",()=>{saveProfileFields();if(T.run&&!location.hash.startsWith("#train")){}render()});
 window.addEventListener("beforeunload",()=>{saveProfileFields()});
 render();

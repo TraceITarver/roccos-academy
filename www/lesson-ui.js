@@ -21,4 +21,4 @@ V.lesson=id=>{const l=LESSONS.find(x=>x.id==id);if(!l)return V.lessons();const p
  +sec("🐾","Puppy vs adult dogs",`<p><b>Puppies:</b> ${d.puppy}</p><p><b>Adult dogs:</b> ${d.adult}</p>`)
  +(d.next?sec("🚀","Next level",`<p>${d.next}</p>`):"")
  +sec("💡","Quick tips",UL(l.tips))
- +`<button style="width:100%" onclick="location.hash='train/${id}'">Practice this now</button>`};
+ +`<button style="width:100%;margin-bottom:12px" onclick="location.hash='train/${id}'">Practice this now</button>`};
