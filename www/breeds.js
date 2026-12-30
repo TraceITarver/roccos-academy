@@ -43,3 +43,24 @@ const BREEDS=[
 ["Mixed / Unknown",2,"Every mix is unique — watch what your dog loves and use that.",["Varies by mix"],["Notice what motivates them most (food, toys, praise).","Start with Name, Sit and Come.","Use the Behavior tracker to spot patterns."],[]]];
 const BRD=n=>{n=(n||"").toLowerCase().trim();if(!n)return null;return BREEDS.find(b=>b[0].toLowerCase()==n)||BREEDS.find(b=>b[0].toLowerCase().split(/[ /(]/)[0]&&n.includes(b[0].toLowerCase().split(/[ /(]/)[0]))||(/mix|unknown|mutt/.test(n)?BREEDS[BREEDS.length-1]:null)};
 const ENERGY=["","🔋 Low","🔋🔋 Medium","🔋🔋🔋 High"];
+const BREED_GROUP={
+"labrador retriever":"sporting","labrador":"sporting","lab":"sporting","golden retriever":"sporting","golden":"sporting",
+"cocker spaniel":"sporting","spaniel":"sporting","weimaraner":"sporting","vizsla":"sporting",
+"german shepherd":"herding","australian shepherd":"herding","aussie":"herding","border collie":"herding",
+"pembroke welsh corgi":"herding","corgi":"herding","shetland sheepdog":"herding","sheltie":"herding",
+"australian cattle dog":"herding","belgian malinois":"herding","malinois":"herding",
+"siberian husky":"working","husky":"working","boxer":"working","rottweiler":"working","doberman pinscher":"working","doberman":"working",
+"great dane":"working","bernese mountain dog":"working","cane corso":"working",
+"beagle":"hound","dachshund":"hound","basset hound":"hound","greyhound":"hound",
+"jack russell terrier":"terrier","jack russell":"terrier","miniature schnauzer":"terrier","schnauzer":"terrier",
+"yorkshire terrier":"toy","yorkie":"toy","cavalier king charles spaniel":"toy","cavalier":"toy","shih tzu":"toy",
+"pomeranian":"toy","chihuahua":"toy","maltese":"toy","havanese":"toy","toy poodle":"toy",
+"french bulldog":"nonsporting","frenchie":"nonsporting","bulldog":"nonsporting","poodle (standard/miniature)":"nonsporting",
+"poodle":"nonsporting","boston terrier":"nonsporting","bichon frise":"nonsporting","bichon":"nonsporting","shiba inu":"nonsporting","shiba":"nonsporting",
+"pit bull / american staffordshire":"terrier","pit bull":"terrier","mixed / unknown":"mixed"
+};
+function breedGroup(n){n=(n||"").toLowerCase().trim();if(!n)return null;if(BREED_GROUP[n])return BREED_GROUP[n];
+ const hit=Object.keys(BREED_GROUP).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));
+ if(hit)return BREED_GROUP[hit];
+ if(/mix|mutt|unknown/.test(n))return "mixed";
+ return null}

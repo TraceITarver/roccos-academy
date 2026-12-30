@@ -1,5 +1,5 @@
 // Suggestions / Feedback screen
-const APP_VER="1.0.0",SG="roccos-suggestions",FEED_EMAIL=CONFIG.SUPPORT_EMAIL;
+const APP_VER="1.0.1",SG="roccos-suggestions",FEED_EMAIL=CONFIG.SUPPORT_EMAIL;
 const SG_CATS=[["feature","💡 New feature"],["change","✏️ Change something"],["bug","🐞 Bug / problem"],["other","💬 Other"]];
 const SGD="roccos-suggest-draft";let SGS=Object.assign({cat:"feature",rate:0,msg:"",email:""},JSON.parse(localStorage.getItem(SGD)||"{}"),{sent:null});
 const sgSave=()=>{const m=$("#sm"),e=$("#se");if(m)SGS.msg=m.value;if(e)SGS.email=e.value;localStorage.setItem(SGD,JSON.stringify({cat:SGS.cat,rate:SGS.rate,msg:SGS.msg,email:SGS.email}))};
@@ -15,7 +15,7 @@ V.suggest=()=>{const list=myS();
  <label>How do you like the app so far? (optional)</label><div class="row" id="sgstars" style="margin:4px 0 10px">${[1,2,3,4,5].map(n=>`<button type="button" class="star" aria-label="${n} star${n>1?"s":""}" style="background:none;padding:2px;font-size:28px;font-size:28px;cursor:pointer;filter:${n<=SGS.rate?"none":"grayscale(1) opacity(.35)"}" onclick="sgRate(${n})">⭐</button>`).join("")}</div>
  <label>Email for a reply (optional)</label><input id="se" type="email" placeholder="you@example.com" oninput="sgSave()" value="${esc(SGS.email||(typeof ACC!="undefined"&&ACC.user&&ACC.user.email)||"")}">
  <button type="button" style="width:100%" onclick="sendSuggestion()">Send suggestion</button></div>`;
- return `<p><a href="#account">← Account</a></p><h2>Suggestions</h2>`+form+(list.length?`<h2>Your suggestions</h2>`+list.slice().reverse().map(s=>`<div class="card"><div class="row"><b class="grow">${esc(catName(s.cat))}</b>${s.rate?`<span class="muted">${"⭐".repeat(s.rate)}</span>`:""}</div><p style="margin:6px 0">${esc(s.msg)}</p><div class="muted">${new Date(s.at).toLocaleDateString()} · ${s.via=="cloud"?"Sent ✅":"Sent by email"}</div></div>`).join(""):"")};
+ return `<p><a href="#account">← Account</a></p><h2>Suggestions</h2><p class="muted">Need help? Email <a href="mailto:${FEED_EMAIL}">${FEED_EMAIL}</a></p>`+form+(list.length?`<h2>Your suggestions</h2>`+list.slice().reverse().map(s=>`<div class="card"><div class="row"><b class="grow">${esc(catName(s.cat))}</b>${s.rate?`<span class="muted">${"⭐".repeat(s.rate)}</span>`:""}</div><p style="margin:6px 0">${esc(s.msg)}</p><div class="muted">${new Date(s.at).toLocaleDateString()} · ${s.via=="cloud"?"Sent ✅":"Sent by email"}</div></div>`).join(""):"")};
 async function sendSuggestion(){const msg=$("#sm").value.trim(),email=$("#se").value.trim();if(msg.length<3){toast("Please write your suggestion first");return}
  const s={cat:SGS.cat,msg,email,rate:SGS.rate,at:new Date().toISOString(),ver:APP_VER,platform:platform()};let via="email";
  try{if(typeof FB_ON!="undefined"&&FB_ON){const fb=await loadFB();await fb.fs.addDoc(fb.fs.collection(fb.db,"suggestions"),{...s,uid:(ACC.user&&ACC.user.uid)||null,createdAt:fb.fs.serverTimestamp()});via="cloud"}}catch(e){console.log("suggest cloud",e)}
