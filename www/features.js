@@ -114,14 +114,15 @@ const inset=side=>{const p=document.createElement("div");p.style.cssText="positi
 const bounds=()=>{const w=b.offsetWidth||52,h=b.offsetHeight||52,nav=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||90,m=8;const left=inset("left")+m,top=inset("top")+m,right=Math.max(left,innerWidth-inset("right")-m-w),bottom=Math.max(top,innerHeight-Math.max(nav,inset("bottom")+56)-m-h);return{left,top,right,bottom,w,h}};
 const clamp=(x,y)=>{const box=bounds();return{x:Math.min(box.right,Math.max(box.left,x)),y:Math.min(box.bottom,Math.max(box.top,y)),box}};
 const apply=(x,y)=>{const p=clamp(x,y);b.style.left=p.x+"px";b.style.top=p.y+"px";return p};
-const save=()=>{const box=bounds(),r=b.getBoundingClientRect(),spanX=Math.max(1,box.right-box.left),spanY=Math.max(1,box.bottom-box.top);localStorage.setItem(POS,JSON.stringify({nx:(r.left-box.left)/spanX,ny:(r.top-box.top)/spanY,side:r.left+r.width/2<innerWidth/2?"left":"right"}))};
-const restore=()=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(POS)||"null")}catch(e){saved=null}const box=bounds();if(!saved||typeof saved.nx!="number"||typeof saved.ny!="number"){apply(box.right,box.bottom);return}const side=saved.side=="left"?"left":"right";const x=side=="left"?box.left:box.right;const y=box.top+Math.min(1,Math.max(0,saved.ny))*(box.bottom-box.top);apply(x,y)};
-const snap=()=>{const box=bounds(),r=b.getBoundingClientRect();apply(r.left+r.width/2<innerWidth/2?box.left:box.right,r.top);save()};
+const unit=n=>Math.min(1,Math.max(0,n));
+const save=()=>{const box=bounds(),r=b.getBoundingClientRect(),spanX=Math.max(1,box.right-box.left),spanY=Math.max(1,box.bottom-box.top);localStorage.setItem(POS,JSON.stringify({nx:unit((r.left-box.left)/spanX),ny:unit((r.top-box.top)/spanY)}))};
+const restore=()=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(POS)||"null")}catch(e){saved=null}const box=bounds();if(!saved||typeof saved.nx!="number"||typeof saved.ny!="number"){apply(box.right,box.bottom);return}apply(box.left+unit(saved.nx)*(box.right-box.left),box.top+unit(saved.ny)*(box.bottom-box.top))};
+const settle=()=>{const r=b.getBoundingClientRect();apply(r.left,r.top);save()};
 let pid=null,dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0,hold=0;
 const openAsk=()=>{localStorage.setItem("roccos-fab-seen","1");location.hash="ask"};
 b.addEventListener("pointerdown",e=>{if(e.button!=null&&e.button!=0)return;pid=e.pointerId;dragging=false;moved=false;sx=e.clientX;sy=e.clientY;const r=b.getBoundingClientRect();ox=r.left;oy=r.top;try{b.setPointerCapture(pid)}catch(err){}clearTimeout(hold);hold=setTimeout(()=>{dragging=true;b.classList.add("dragging")},280);e.preventDefault()});
 b.addEventListener("pointermove",e=>{if(pid==null||e.pointerId!=pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!dragging&&Math.hypot(dx,dy)>8){dragging=true;clearTimeout(hold);b.classList.add("dragging")}if(!dragging)return;moved=true;apply(ox+dx,oy+dy);e.preventDefault()});
-const finish=e=>{if(pid==null||(e&&e.pointerId!=null&&e.pointerId!=pid))return;clearTimeout(hold);b.classList.remove("dragging");const wasDrag=dragging||moved;pid=null;dragging=false;moved=false;if(wasDrag)snap();else openAsk()};
+const finish=e=>{if(pid==null||(e&&e.pointerId!=null&&e.pointerId!=pid))return;clearTimeout(hold);b.classList.remove("dragging");const wasDrag=dragging||moved;pid=null;dragging=false;moved=false;if(wasDrag)settle();else openAsk()};
 b.addEventListener("pointerup",finish);b.addEventListener("pointercancel",finish);
 b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation()});
 if(!localStorage.getItem("roccos-fab-seen")){b.classList.add("pulse");b.addEventListener("animationend",()=>{b.classList.remove("pulse");localStorage.setItem("roccos-fab-seen","1")})}
